@@ -7,7 +7,7 @@ Turns the OpenWeatherMap forecast into daily farming advice (irrigate, spray, pl
 
 import argparse, json, os, re, socket, sys, time
 import urllib.error, urllib.parse, urllib.request
-from collections import Counter, defaultdictfrom
+from collections import Counter, defaultdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 API_URL = "https://api.openweathermap.org/data/2.5/forecast"
