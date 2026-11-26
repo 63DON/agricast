@@ -71,21 +71,19 @@ def summarize(data):
     days = defaultdict(list)
     for slot in data.get("list", []):
         days[slot["dt_txt"][:10]].append(slot)
-        out = []
-        for date, slots in days.get("list", []):
-            days[slot["dt_txt"][:10]].append(slot)
-            out = []
-            for date, slots in days.items():
-                d = {"date": date,
-                     "tmin": min(s["main"]["temp_min"] for s in slots),
-                     "tmax": max(s["main"]["temp_max"] for s in slots),
-                     "rain": round(sum(s.get("rain", {}).get("3h",0) for s in slots), 1),
-                     "hum" : round(sum(s["main"]["humidity"] for s in slots) / len(slots)),
-                     "wind": max(s["wind"]["speed"] for s in slots),
-                     "sky": Counter(s["weather"][0]["description"] for s in slots).most_common(1)[0][0]}
-                d["advice"] = advice(d)
-                out.append(d)
-            return out
+    out = []
+
+    for date, slots in days.items():
+        d = {"date": date,
+                "tmin": min(s["main"]["temp_min"] for s in slots),
+                "tmax": max(s["main"]["temp_max"] for s in slots),
+                "rain": round(sum(s.get("rain", {}).get("3h",0) for s in slots), 1),
+                "hum" : round(sum(s["main"]["humidity"] for s in slots) / len(slots)),
+                "wind": max(s["wind"]["speed"] for s in slots),
+                "sky": Counter(s["weather"][0]["description"] for s in slots).most_common(1)[0][0]}
+        d["advice"] = advice(d)
+        out.append(d)
+    return out
                         
                         
 def report(city, sort="date", filt="all"):
