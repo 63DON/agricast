@@ -85,7 +85,7 @@ def summarize(data):
                      "sky": Counter(s["weather"][0]["description"] for s in slots).most_common(1)[0][0]}
                 d["advice"] = advice(d)
                 out.append(d)
-                return out
+            return out
                         
                         
 def report(city, sort="date", filt="all"):
