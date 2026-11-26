@@ -59,8 +59,8 @@ def fetch_forecast(city):
 def advice(day):
     """Simple agronomy rules turning weather into an action for the day."""
 
-    if day["rain"] >= 10: return "Heavy rain : skip irrigation, clear drainage"
-    if day["rain"] >= 2: return "Rain expected: no irigation needed"
+    if day["rain"] >= 10: return "Heavy rain: skip irrigation, clear drainage"
+    if day["rain"] >= 2: return "Rain expected: no irrigation needed"
     if day["wind"] >= 8: return "Windy: do not spray pesticides"
     if day["tmax"] >= 32: return "Hot: irrigate early morning or evening"
     if day["hum"] >= 85: return "Humid: watch crops for fungal disease"
@@ -95,7 +95,7 @@ def report(city, sort="date", filt="all"):
     place = f"{data['city']['name']}, {data['city'].get('country', '')}"
     lines = [f"\n AgriCast 5-day farm forecast for {place} (sort: {sort}, filter: {filt})",
                     " " + "-" * 104, 
-                    f" {'Date':<11}{'Min':>6}{'Rain mm':>9}  {'Rain':<10}{'Hum%':>5}{'Wind':>6}  {'Sky':<17}Advice",
+                    f" {'Date':<11}{'Min':>6}{'Max':>6}{'Rain mm':>9}  {'Rain':<10}{'Hum%':>5}{'Wind':>6}  {'Sky':<17}Advice",
                         " " +"-" * 104] 
     for d in rows:
         bar = "#" * min(10, round(d["rain"]))
